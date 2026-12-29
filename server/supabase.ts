@@ -39,23 +39,31 @@ export function getSupabaseAdmin(): SupabaseClient | null {
 }
 
 export function formatSupabaseSetupError(err: unknown): string {
-  const msg = err instanceof Error ? err.message : String(err ?? '');
-  if (hasInvalidSupabaseUrl || /invalid supabase url|must be a valid http/i.test(msg)) {
+  const raw = err instanceof Error ? err.message : String(err ?? '');
+  const safeDetail = raw
+    .replace(/eyJ[A-Za-z0-9._-]+/g, '[redacted]')
+    .replace(/sb_(secret|publishable)_[A-Za-z0-9._-]+/g, '[redacted]')
+    .replace(/https?:\/\/[^\s]+/g, '[url]')
+    .slice(0, 220);
+
+  if (hasInvalidSupabaseUrl || /invalid supabase url|must be a valid http/i.test(raw)) {
     return 'SUPABASE_URL must be your HTTPS Project URL (https://your-project.supabase.co), not a postgresql:// link.';
   }
-  if (/relation .* does not exist|could not find the table|schema cache/i.test(msg)) {
-    return 'Supabase tables are missing. Run supabase/schema.sql in Supabase SQL Editor and redeploy or try again.';
+  if (/relation .* does not exist|could not find the table|schema cache/i.test(raw)) {
+    return `Supabase tables are missing (${safeDetail}). Run supabase/schema.sql in Supabase SQL Editor and redeploy or try again.`;
   }
-  if (/invalid api key|jwt|unauthorized|401/i.test(msg)) {
-    return 'SUPABASE_SERVICE_ROLE_KEY is invalid. Copy the service_role key from Supabase Project Settings → API.';
+  if (/invalid api key|jwt|unauthorized|401|legacy api keys/i.test(raw)) {
+    return `SUPABASE_SERVICE_ROLE_KEY is invalid (${safeDetail}). Copy the service_role or secret key from Supabase Project Settings → API.`;
   }
-  if (/row-level security|permission denied|42501/i.test(msg)) {
-    return 'Permission denied by Supabase RLS. Make sure SUPABASE_SERVICE_ROLE_KEY is the service_role key (not anon).';
+  if (/row-level security|permission denied|42501/i.test(raw)) {
+    return `Permission denied by Supabase RLS (${safeDetail}). Make sure SUPABASE_SERVICE_ROLE_KEY is the service_role key (not anon).`;
   }
-  if (/fetch failed|enotfound|econnrefused|network/i.test(msg)) {
-    return 'Cannot reach Supabase host. Check SUPABASE_URL and verify your Supabase project is active (not paused).';
+  if (/fetch failed|enotfound|econnrefused|network/i.test(raw)) {
+    return `Cannot reach Supabase host (${safeDetail}). Check SUPABASE_URL and verify your Supabase project is active (not paused).`;
   }
-  return 'Database connection failed. Please check SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, and run supabase/schema.sql.';
+  return safeDetail
+    ? `Supabase error: ${safeDetail}`
+    : 'Database connection failed. Please check SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, and run supabase/schema.sql.';
 }
 
 const mapUserToRow = (u: UserDoc) => ({
