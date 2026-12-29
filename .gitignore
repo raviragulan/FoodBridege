@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Logs & test/browser artifacts
+*.log
+npm-debug.log*
+coverage/
+test-results/
+playwright-report/
+.playwright-cli/
+
+# AI Studio & Vercel local state
+.aistudio/
+.vercel/
+
+# Environment variables (keep .env.example)
+.env*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

@@ -1,0 +1,477 @@
+/* Unique FoodBridge Topographic Contour & Botanical Aura Background + Dark Mode System */
+
+.fb-bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: #f3f8f4;
+  background-image:
+    radial-gradient(ellipse 72% 52% at 8% 4%, rgba(16, 185, 129, 0.16), transparent 62%),
+    radial-gradient(ellipse 58% 44% at 92% 14%, rgba(245, 158, 11, 0.13), transparent 58%),
+    radial-gradient(ellipse 64% 48% at 50% 96%, rgba(14, 165, 233, 0.09), transparent 60%);
+  transition: background-color 0.35s ease;
+}
+
+/* Layered topographic SVG contour map pattern evoking Sri Lankan central highlands & district network */
+.fb-bg-canvas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.42;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'%3E%3Cg fill='none' stroke='%23059669' stroke-width='1.1' stroke-opacity='0.28'%3E%3Cpath d='M-40 120 C80 40, 220 200, 360 110 C480 35, 580 150, 700 90'/%3E%3Cpath d='M-40 165 C90 85, 210 245, 365 155 C490 80, 585 195, 700 135'/%3E%3Cpath d='M-40 210 C100 130, 200 290, 370 200 C500 125, 590 240, 700 180'/%3E%3Cpath d='M-60 410 C90 320, 250 470, 410 380 C520 320, 610 420, 720 360'/%3E%3Cpath d='M-60 455 C100 365, 240 515, 415 425 C525 365, 615 465, 720 405'/%3E%3Cpath d='M-60 500 C110 410, 230 560, 420 470 C530 410, 620 510, 720 450'/%3E%3Ccircle cx='180' cy='280' r='36' stroke-opacity='0.22'/%3E%3Ccircle cx='180' cy='280' r='68' stroke-opacity='0.14'/%3E%3Ccircle cx='490' cy='500' r='44' stroke-opacity='0.22'/%3E%3Ccircle cx='490' cy='500' r='82' stroke-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 640px 640px;
+}
+
+/* Subtle precision dot-grid micro texture */
+.fb-bg-canvas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(6, 78, 59, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.65), rgba(0,0,0,0.18));
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.65), rgba(0,0,0,0.18));
+}
+
+/* Make main app shell sit above the unique background canvas */
+.app-container {
+  position: relative;
+  min-height: 100vh;
+  background: transparent;
+}
+
+/* Let the HomePage background show our unique contour aura through cleanly */
+main#main.bg-slate-50\/40 {
+  background: transparent !important;
+}
+
+/* Theme toggle button */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: rgba(255, 255, 255, 0.85);
+  color: #0f172a;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.theme-toggle-btn:hover {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #047857;
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   DARK MODE — Obsidian Forest Civic Palette
+   ============================================================ */
+html.dark {
+  color-scheme: dark;
+  --primary: #34d399;
+  --primary-dark: #10b981;
+  --primary-light: rgba(16, 185, 129, 0.14);
+  --primary-border: rgba(52, 211, 153, 0.35);
+  --bg-main: #07110d;
+  --card-bg: #0e1d17;
+  --border: #1e352b;
+  --border-subtle: #162920;
+  --text-main: #ebf5ef;
+  --text-muted: #a6beb1;
+  --text-subtle: #86a394;
+}
+
+html.dark body {
+  background-color: #07110d;
+  color: #ebf5ef;
+}
+
+html.dark .fb-bg-canvas {
+  background-color: #07110d;
+  background-image:
+    radial-gradient(ellipse 68% 50% at 10% 6%, rgba(16, 185, 129, 0.24), transparent 62%),
+    radial-gradient(ellipse 52% 44% at 90% 18%, rgba(245, 158, 11, 0.12), transparent 58%),
+    radial-gradient(ellipse 60% 48% at 48% 92%, rgba(20, 184, 166, 0.15), transparent 60%);
+}
+
+html.dark .fb-bg-canvas::before {
+  opacity: 0.55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'%3E%3Cg fill='none' stroke='%2334d399' stroke-width='1.15' stroke-opacity='0.26'%3E%3Cpath d='M-40 120 C80 40, 220 200, 360 110 C480 35, 580 150, 700 90'/%3E%3Cpath d='M-40 165 C90 85, 210 245, 365 155 C490 80, 585 195, 700 135'/%3E%3Cpath d='M-40 210 C100 130, 200 290, 370 200 C500 125, 590 240, 700 180'/%3E%3Cpath d='M-60 410 C90 320, 250 470, 410 380 C520 320, 610 420, 720 360'/%3E%3Cpath d='M-60 455 C100 365, 240 515, 415 425 C525 365, 615 465, 720 405'/%3E%3Cpath d='M-60 500 C110 410, 230 560, 420 470 C530 410, 620 510, 720 450'/%3E%3Ccircle cx='180' cy='280' r='36' stroke-opacity='0.24'/%3E%3Ccircle cx='180' cy='280' r='68' stroke-opacity='0.14'/%3E%3Ccircle cx='490' cy='500' r='44' stroke-opacity='0.24'/%3E%3Ccircle cx='490' cy='500' r='82' stroke-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+html.dark .fb-bg-canvas::after {
+  background-image: radial-gradient(rgba(52, 211, 153, 0.14) 1px, transparent 1px);
+}
+
+html.dark .theme-toggle-btn {
+  background: rgba(14, 29, 23, 0.9);
+  border-color: #274538;
+  color: #fde68a;
+}
+html.dark .theme-toggle-btn:hover {
+  background: #173026;
+  border-color: #34d399;
+  color: #fef3c7;
+}
+
+/* Header & Footer in Dark Mode */
+html.dark header.sticky {
+  background: rgba(7, 17, 13, 0.86) !important;
+  border-bottom-color: #1d352a !important;
+}
+html.dark footer,
+html.dark .footer-container {
+  background: rgba(10, 22, 17, 0.9) !important;
+  border-top-color: #1d352a !important;
+}
+
+/* Public Typography & Utility Surfaces in Dark Mode */
+html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6 {
+  color: #f0f9f4;
+}
+html.dark .text-slate-950,
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #ebf5ef !important;
+}
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #b4cabe !important;
+}
+html.dark .text-slate-500 {
+  color: #89a697 !important;
+}
+html.dark .text-\[\#163e32\] {
+  color: #d7f3e3 !important;
+}
+html.dark .text-\[\#48675c\] {
+  color: #a9c7b7 !important;
+}
+html.dark .text-\[\#3c7959\] {
+  color: #5eead4 !important;
+}
+html.dark .text-emerald-800,
+html.dark .text-emerald-700 {
+  color: #34d399 !important;
+}
+html.dark .text-amber-800,
+html.dark .text-amber-700 {
+  color: #fbbf24 !important;
+}
+html.dark .text-indigo-700 {
+  color: #93c5fd !important;
+}
+
+/* Cards & Panels in Dark Mode */
+html.dark .bg-white,
+html.dark .card,
+html.dark .modal-card,
+html.dark .notification-drawer,
+html.dark .drawer-header,
+html.dark .table-wrapper,
+html.dark .impact-metrics {
+  background-color: rgba(14, 29, 23, 0.88) !important;
+  border-color: #20392e !important;
+  color: #ebf5ef !important;
+}
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/80,
+html.dark .bg-slate-100 {
+  background-color: rgba(19, 39, 31, 0.82) !important;
+  border-color: #234033 !important;
+}
+html.dark .bg-slate-200\/70 {
+  background-color: rgba(31, 56, 45, 0.85) !important;
+}
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-slate-100\/70:hover,
+html.dark .hover\:bg-slate-200:hover {
+  background-color: rgba(29, 55, 44, 0.9) !important;
+}
+
+/* Role Directory Panel in Hero */
+html.dark .bg-\[\#edf5ee\] {
+  background-color: rgba(13, 30, 23, 0.86) !important;
+  border-color: #264839 !important;
+  backdrop-filter: blur(12px);
+}
+html.dark .divide-\[\#c5d8c9\] > :not(:first-child),
+html.dark .border-\[\#c5d8c9\]\/80,
+html.dark .border-\[\#d4e5d8\],
+html.dark .border-slate-200,
+html.dark .border-slate-200\/90,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-200\/70,
+html.dark .border-slate-200\/60,
+html.dark .border-slate-100 {
+  border-color: #213c30 !important;
+}
+html.dark .hover\:bg-\[\#dfecdf\]:hover {
+  background-color: rgba(28, 56, 43, 0.85) !important;
+}
+html.dark .bg-\[\#e1eee4\],
+html.dark .bg-\[\#f0f6f1\] {
+  background-color: rgba(22, 54, 41, 0.9) !important;
+  color: #a7f3d0 !important;
+}
+html.dark .bg-\[\#f5de87\] {
+  background-color: #e9cc69 !important;
+  color: #102a21 !important;
+}
+html.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(52, 211, 153, 0.25) !important;
+}
+html.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(251, 191, 36, 0.25) !important;
+}
+html.dark .bg-blue-50 {
+  background-color: rgba(56, 189, 248, 0.14) !important;
+  border-color: rgba(125, 211, 252, 0.28) !important;
+}
+html.dark .bg-indigo-50 {
+  background-color: rgba(129, 140, 248, 0.16) !important;
+}
+html.dark .bg-purple-50 {
+  background-color: rgba(192, 132, 252, 0.16) !important;
+}
+
+/* Auth Pages & Inputs in Dark Mode */
+html.dark .auth-page {
+  background: transparent !important;
+}
+html.dark .auth-card {
+  background: rgba(13, 28, 22, 0.9) !important;
+  border-color: #213d31 !important;
+  backdrop-filter: blur(12px);
+}
+html.dark .auth-intro h1 { color: #f0f9f4 !important; }
+html.dark .auth-intro p { color: #a9c5b6 !important; }
+html.dark .auth-intro a { color: #34d399 !important; }
+html.dark .persona-chip {
+  background: rgba(19, 39, 31, 0.9) !important;
+  border-color: #264839 !important;
+  color: #e6f3ec !important;
+}
+html.dark .persona-chip:hover {
+  background: rgba(26, 54, 42, 0.95) !important;
+  border-color: #34d399 !important;
+}
+html.dark .form-input,
+html.dark .form-control,
+html.dark .select-filter,
+html.dark .form-textarea,
+html.dark .fb-input,
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0b1813 !important;
+  border-color: #29493b !important;
+  color: #eef7f2 !important;
+}
+html.dark .fb-field-label,
+html.dark .fb-field > label,
+html.dark .form-label,
+html.dark label {
+  color: #d6ebe0 !important;
+}
+html.dark .fb-field-hint,
+html.dark .auth-demo-note {
+  color: #9ab8a8 !important;
+}
+html.dark .fb-field-error {
+  color: #fca5a5 !important;
+}
+html.dark .auth-role-note {
+  background: rgba(19, 39, 31, 0.9) !important;
+  color: #c7dfd2 !important;
+  border-left-color: #34d399 !important;
+}
+html.dark .auth-demo {
+  border-top-color: #213d31 !important;
+}
+html.dark .auth-demo summary {
+  color: #34d399 !important;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #6e8e7e !important;
+}
+html.dark .btn-secondary {
+  background: #142820 !important;
+  border-color: #284739 !important;
+  color: #dfefe6 !important;
+}
+html.dark .btn-secondary:hover {
+  background: #1c362c !important;
+}
+
+/* Toast in Dark Mode */
+html.dark .toast-card {
+  background: #10231b !important;
+  border-color: #254537 !important;
+}
+html.dark .toast-message {
+  color: #ebf5ef !important;
+}
+
+/* Portal Dashboards (Donor, Recipient, Recycler, Volunteer, Admin) in Dark Mode */
+html.dark .portal {
+  --p: #10b981;
+  --p-hover: #34d399;
+  --p-soft: rgba(16, 185, 129, 0.16);
+  --p-ring: rgba(52, 211, 153, 0.25);
+  --ink: #eef7f2;
+  --muted: #b0c9bc;
+  --subtle: #89a798;
+  --line: #213c30;
+  --line-2: #172b22;
+  --bg: #07110d;
+  --danger: #f87171;
+  --danger-soft: rgba(239, 68, 68, 0.15);
+  --warn: #fbbf24;
+  --warn-soft: rgba(245, 158, 11, 0.16);
+  --info: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.15);
+  --waste: #fb923c;
+  --waste-soft: rgba(249, 115, 22, 0.16);
+  --sheet-2: #183026;
+}
+
+html.dark .portal .portal-tab {
+  background: rgba(19, 39, 31, 0.9);
+  color: #cde1d6;
+}
+html.dark .portal .portal-tab:hover {
+  background: #1d3a2e;
+  color: #fff;
+}
+html.dark .portal .portal-tab.active {
+  background: #059669;
+  color: #fff;
+}
+html.dark .portal .module-pill {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+html.dark .portal .card,
+html.dark .portal .stat,
+html.dark .portal .modal,
+html.dark .portal .modal-head {
+  background: rgba(14, 29, 23, 0.9);
+  border-color: #213c30;
+  color: #eef7f2;
+}
+html.dark .portal .modal-foot {
+  background: #0b1813;
+  border-top-color: #213c30;
+}
+html.dark .portal .stat {
+  --cs: rgba(16, 185, 129, 0.16);
+  --c: #34d399;
+}
+html.dark .portal .stat:nth-child(5n+2) { --cs: rgba(56, 189, 248, 0.16); --c: #38bdf8; }
+html.dark .portal .stat:nth-child(5n+3) { --cs: rgba(245, 158, 11, 0.16); --c: #fbbf24; }
+html.dark .portal .stat:nth-child(5n+4) { --cs: rgba(167, 139, 250, 0.16); --c: #c4b5fd; }
+html.dark .portal .stat:nth-child(5n+5) { --cs: rgba(251, 113, 133, 0.16); --c: #fda4af; }
+html.dark .portal .stat-label { color: #a7c2b4; }
+html.dark .portal .btn-secondary,
+html.dark .portal .choice {
+  background: #132820;
+  border-color: #284739;
+  color: #e0f0e7;
+}
+html.dark .portal .btn-secondary:hover:not(:disabled),
+html.dark .portal .choice:hover {
+  background: #1c382d;
+  border-color: #34d399;
+}
+html.dark .portal .btn-danger {
+  background: rgba(127, 29, 29, 0.25);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #fca5a5;
+}
+html.dark .portal .btn-ghost:hover:not(:disabled) {
+  background: #183026;
+  color: #fff;
+}
+html.dark .portal .tab {
+  background: #142921;
+  color: #cde1d6;
+}
+html.dark .portal .tab[aria-selected='true'] {
+  background: #059669;
+  color: #fff;
+}
+html.dark .portal .table th {
+  background: #0b1813;
+  color: #93b0a1;
+}
+html.dark .portal .table tbody tr:hover,
+html.dark .portal .row-item:hover {
+  background: rgba(24, 48, 38, 0.65);
+}
+html.dark .portal .badge {
+  background: #193127;
+  color: #cce0d5;
+}
+html.dark .portal .badge-success { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+html.dark .portal .badge-warning { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+html.dark .portal .badge-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+html.dark .portal .badge-info { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+html.dark .portal .badge-accent { background: rgba(249, 115, 22, 0.18); color: #fdba74; }
+html.dark .portal .alert {
+  color: #eef7f2;
+  border-color: #245063;
+}
+html.dark .portal .alert-warning { border-color: rgba(245, 158, 11, 0.4); }
+html.dark .portal .alert-danger { border-color: rgba(239, 68, 68, 0.4); }
+html.dark .portal .alert-success { border-color: rgba(16, 185, 129, 0.4); }
+html.dark .portal .field > span:first-child { color: #cce0d5; }
+html.dark .portal .skeleton { background: #193127; }
+html.dark .portal .empty svg { color: #315445; }
+
+/* Dark mode mobile menu drawer */
+html.dark header .md\:hidden.bg-white {
+  background-color: #0b1813 !important;
+  border-top-color: #1f392d !important;
+}
+
+/* Public Impact Report Page in Dark Mode */
+html.dark .report-heading p,
+html.dark .report-note,
+html.dark .report-method p,
+html.dark .foodbridge-intro > p:not(.eyebrow) {
+  color: #b5ccbf !important;
+}
+html.dark .impact-metric {
+  border-color: #213c30 !important;
+}
+html.dark .impact-metric p {
+  color: #b5ccbf !important;
+}
+html.dark .impact-metric strong {
+  color: #f0f9f4 !important;
+}
+html.dark .impact-metric span {
+  color: #93b0a1 !important;
+}
+html.dark .report-breakdown > div {
+  border-bottom-color: #20392e !important;
+}
+html.dark .report-breakdown dt,
+html.dark .report-breakdown dd {
+  color: #e6f4ec !important;
+}
+html.dark .report-error {
+  background: rgba(127, 29, 29, 0.25) !important;
+  border-color: rgba(248, 113, 113, 0.4) !important;
+  color: #fecaca !important;
+}

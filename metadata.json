@@ -1,0 +1,6 @@
+{
+  "name": "FoodBridge",
+  "description": "Smart food rescue and circular waste network connecting commercial donors, verified charities, recyclers, volunteer couriers, and governance admins across 25 Sri Lankan districts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
