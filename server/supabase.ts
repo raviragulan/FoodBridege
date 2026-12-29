@@ -11,19 +11,24 @@ import type {
   WasteRequestDoc,
 } from './store.ts';
 
-const supabaseUrl = process.env.SUPABASE_URL?.trim();
-const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+function cleanEnv(value?: string): string {
+  return (value ?? '').trim().replace(/^["']|["']$/g, '').trim();
+}
 
-export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseServiceRoleKey);
+const rawSupabaseUrl = cleanEnv(process.env.SUPABASE_URL).replace(/\/+$/, '');
+const supabaseServiceRoleKey = cleanEnv(process.env.SUPABASE_SERVICE_ROLE_KEY);
+
+export const hasInvalidSupabaseUrl = Boolean(rawSupabaseUrl && !/^https?:\/\//i.test(rawSupabaseUrl));
+export const isSupabaseConfigured = Boolean(rawSupabaseUrl && supabaseServiceRoleKey);
 
 let cachedClient: SupabaseClient | null = null;
 
 export function getSupabaseAdmin(): SupabaseClient | null {
-  if (!isSupabaseConfigured || !supabaseUrl || !supabaseServiceRoleKey) {
+  if (!isSupabaseConfigured || hasInvalidSupabaseUrl) {
     return null;
   }
   if (!cachedClient) {
-    cachedClient = createClient(supabaseUrl, supabaseServiceRoleKey, {
+    cachedClient = createClient(rawSupabaseUrl, supabaseServiceRoleKey, {
       auth: {
         persistSession: false,
         autoRefreshToken: false,
@@ -31,6 +36,26 @@ export function getSupabaseAdmin(): SupabaseClient | null {
     });
   }
   return cachedClient;
+}
+
+export function formatSupabaseSetupError(err: unknown): string {
+  const msg = err instanceof Error ? err.message : String(err ?? '');
+  if (hasInvalidSupabaseUrl || /invalid supabase url|must be a valid http/i.test(msg)) {
+    return 'SUPABASE_URL must be your HTTPS Project URL (https://your-project.supabase.co), not a postgresql:// link.';
+  }
+  if (/relation .* does not exist|could not find the table|schema cache/i.test(msg)) {
+    return 'Supabase tables are missing. Run supabase/schema.sql in Supabase SQL Editor and redeploy or try again.';
+  }
+  if (/invalid api key|jwt|unauthorized|401/i.test(msg)) {
+    return 'SUPABASE_SERVICE_ROLE_KEY is invalid. Copy the service_role key from Supabase Project Settings → API.';
+  }
+  if (/row-level security|permission denied|42501/i.test(msg)) {
+    return 'Permission denied by Supabase RLS. Make sure SUPABASE_SERVICE_ROLE_KEY is the service_role key (not anon).';
+  }
+  if (/fetch failed|enotfound|econnrefused|network/i.test(msg)) {
+    return 'Cannot reach Supabase host. Check SUPABASE_URL and verify your Supabase project is active (not paused).';
+  }
+  return 'Database connection failed. Please check SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, and run supabase/schema.sql.';
 }
 
 const mapUserToRow = (u: UserDoc) => ({
@@ -367,6 +392,9 @@ export async function syncStoreToSupabase(store: Store): Promise<boolean> {
 }
 
 export async function hydrateStoreFromSupabase(store: Store): Promise<boolean> {
+  if (hasInvalidSupabaseUrl) {
+    throw new Error('Invalid Supabase URL: must start with https://');
+  }
   const client = getSupabaseAdmin();
   if (!client) return false;
 

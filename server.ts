@@ -35,6 +35,8 @@ import {
   type WasteRequestDoc,
 } from './server/store.ts';
 import {
+  formatSupabaseSetupError,
+  hasInvalidSupabaseUrl,
   hydrateStoreFromSupabase,
   isSupabaseConfigured,
   syncStoreToSupabase,
@@ -468,7 +470,7 @@ app.use('/api', async (req, res, next) => {
     await ensureSupabaseHydrated();
   } catch (err) {
     console.error('Database unavailable during request hydration:', err);
-    res.status(503).json({ message: 'Database connection failed. Please check Supabase settings.' });
+    res.status(503).json({ message: formatSupabaseSetupError(err) });
     return;
   }
   const isMutation = req.method === 'POST' || req.method === 'PUT' || req.method === 'PATCH' || req.method === 'DELETE';
@@ -481,7 +483,7 @@ app.use('/api', async (req, res, next) => {
           .catch((err) => {
             console.error('Supabase sync failed:', err);
             res.status(500);
-            origJson({ message: 'Failed to save changes to database.' });
+            origJson({ message: formatSupabaseSetupError(err) });
           });
         return res;
       }
@@ -492,11 +494,34 @@ app.use('/api', async (req, res, next) => {
 });
 
 // Health check
-app.get('/api/health', (_req, res) => {
+app.get('/api/health', async (_req, res) => {
+  if (isSupabaseConfigured) {
+    try {
+      await ensureSupabaseHydrated();
+      res.json({
+        status: 'ok',
+        message: 'FoodBridge API is running',
+        storage: 'supabase',
+        supabaseReady: true,
+        timestamp: new Date().toISOString(),
+      });
+      return;
+    } catch (err) {
+      res.status(503).json({
+        status: 'error',
+        storage: 'supabase',
+        supabaseReady: false,
+        invalidUrl: hasInvalidSupabaseUrl,
+        message: formatSupabaseSetupError(err),
+        timestamp: new Date().toISOString(),
+      });
+      return;
+    }
+  }
   res.json({
     status: 'ok',
     message: 'FoodBridge API is running',
-    storage: isSupabaseConfigured ? 'supabase' : 'memory',
+    storage: 'memory',
     timestamp: new Date().toISOString(),
   });
 });
